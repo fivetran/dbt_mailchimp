@@ -1,6 +1,6 @@
 config-version: 2
 name: 'mailchimp'
-version: '1.4.0'
+version: '1.5.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 
 models:
@@ -13,7 +13,7 @@ models:
       +materialized: table
       +schema: stg_mailchimp
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 
 vars:
   mailchimp:

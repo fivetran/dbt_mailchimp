@@ -1,0 +1,19 @@
+version: 1.4.1
+pr_number: 74
+is_breaking: false
+bug_fixes:
+- title: Automation unsubscribes no longer include campaign unsubscribes
+  description: '`automation_unsubscribes` in `mailchimp__lists` and `mailchimp__members`
+    counted every unsubscribe, including unsubscribes from campaigns, so campaign unsubscribes
+    were counted twice. It now counts only unsubscribes from automation emails. `campaign_unsubscribes`
+    is unchanged.'
+- title: Segment automation unique opens and clicks
+  description: '`automation_unique_opens` and `automation_unique_clicks` in `mailchimp__segments`
+    counted distinct segments instead of distinct members, so they were always 0 or 1. They
+    now count distinct members, as the other automation metrics do.'
+contributors:
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Reported and fixed both automation metric issues.
+  pr_number: 69
+date: '2026-12-14'
